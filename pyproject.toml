@@ -1,0 +1,23 @@
+[project]
+name = "filings-reasoning-engine"
+version = "0.1.0"
+description = "Auditable numerical-reasoning engine over SEC filings"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv>=1.0",
+    "pydantic>=2.7",
+    "google-genai>=0.3",
+    "anthropic>=0.40",
+    "mlflow>=2.16",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=5.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
