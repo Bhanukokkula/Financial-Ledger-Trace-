@@ -1,12 +1,15 @@
 .venv/
+*.db/
 __pycache__/
 *.pyc
 .pytest_cache/
 .env
 mlruns/
 mlartifacts/
+mlflow.db
 eval/results/*
 !eval/results/.gitkeep
 data/cache/
 .DS_Store
 *.egg-info/
+.claude/

@@ -24,3 +24,21 @@ def test_default_provider_returns_completion():
     provider = get_provider(settings)
     completion = provider.complete("Reply with exactly the word: pong")
     assert "pong" in completion.text.lower()
+
+
+def _ollama_reachable() -> bool:
+    import requests
+
+    try:
+        requests.get("http://localhost:11434/api/version", timeout=2)
+        return True
+    except requests.RequestException:
+        return False
+
+
+@pytest.mark.skipif(not _ollama_reachable(), reason="requires a local Ollama server")
+def test_ollama_provider_returns_completion():
+    settings = Settings(llm_provider="ollama")
+    provider = get_provider(settings)
+    completion = provider.complete("Reply with exactly the word: pong")
+    assert "pong" in completion.text.lower()

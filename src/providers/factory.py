@@ -20,4 +20,9 @@ def get_provider(settings: Settings) -> LLMProvider:
             raise ValueError("ANTHROPIC_API_KEY is not set")
         return AnthropicProvider(api_key=settings.anthropic_api_key, model=settings.anthropic_model)
 
+    if settings.llm_provider == "ollama":
+        from src.providers.ollama_provider import OllamaProvider
+
+        return OllamaProvider(model=settings.ollama_model, base_url=settings.ollama_base_url)
+
     raise ValueError(f"Unknown LLM_PROVIDER: {settings.llm_provider!r}")

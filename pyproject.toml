@@ -11,6 +11,14 @@ dependencies = [
     "mlflow>=2.16",
     "fastapi>=0.115",
     "uvicorn>=0.30",
+    "edgartools>=3.0",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.3",
+    "pandas>=2.2",
+    "sentence-transformers>=3.2",
+    "faiss-cpu>=1.9",
+    "langgraph>=0.2",
+    "datasets>=3.0",
 ]
 
 [project.optional-dependencies]
